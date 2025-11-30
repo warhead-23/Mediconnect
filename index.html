@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadani Clinic | Expert Healthcare</title>
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0d6efd">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="/icon-192x192.png">
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+
+    <!-- ===== Notification Bar ===== -->
+    <div id="notification" class="notification"></div>
+
+    <div id="app-container">
+        <!-- ===== Navigation Bar ===== -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="nav-logo">
+                    <i class="fas fa-clinic-medical"></i> Shadani Clinic
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="#slots" class="nav-link">Book Now</a></li>
+                </ul>
+                <button id="nav-login-btn" class="btn nav-btn">Login / Register</button>
+            </div>
+        </nav>
+
+        <!-- ===== Landing Page View ===== -->
+        <div id="landing-view" class="view active">
+            <header id="home" class="hero-section">
+                <div class="hero-content">
+                    <h1>Your Health, Our Priority.</h1>
+                    <p>Compassionate and expert care for you and your family. Book an appointment with our specialists today.</p>
+                    <a href="#slots" class="btn primary-btn hero-btn">View Available Slots</a>
+                </div>
+            </header>
+
+            <section id="services" class="info-section">
+                <h2>Our Services</h2>
+                <div class="service-cards">
+                    <div class="service-card"><i class="fas fa-heartbeat"></i><h3>Cardiology</h3><p>Expert heart care and diagnostics.</p></div>
+                    <div class="service-card"><i class="fas fa-stethoscope"></i><h3>General Checkup</h3><p>Comprehensive health assessments.</p></div>
+                    <div class="service-card"><i class="fas fa-baby"></i><h3>Pediatrics</h3><p>Specialized care for children.</p></div>
+                </div>
+            </section>
+
+            <section id="slots" class="slots-section">
+                <h2>Available Appointment Slots</h2>
+                <p class="subtitle">Select a time below to book an appointment. New patients must register first.</p>
+                <div id="public-slots-list" class="public-slots-container">
+                    <!-- Doctor slots will be injected here by JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== Login/Register View (Modal) ===== -->
+        <div id="auth-view" class="view">
+            <div class="auth-modal">
+                <button id="close-auth-modal" class="close-btn">&times;</button>
+                <div id="login-form-container">
+                    <h3>Sign In</h3>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Email Address</label>
+                            <input type="email" id="login-email" name="login-email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">Password</label>
+                            <input type="password" id="login-password" name="login-password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn primary-btn w-100">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <p class="form-switch">No account? <a href="#" id="show-register">Register here</a></p>
+                    </form>
+                </div>
+                <div id="register-form-container" style="display: none;">
+                    <h3>Create Account</h3>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name" class="form-label">Full Name</label>
+                            <input type="text" id="register-name" name="register-name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email" class="form-label">Email Address</label>
+                            <input type="email" id="register-email" name="register-email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="register-phone" name="register-phone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password" class="form-label">Password</label>
+                            <input type="password" id="register-password" name="register-password" class="form-control" placeholder="Create a password" required>
+                            <small class="form-text text-muted">Password must be at least 4 characters long</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-role" class="form-label">Account Type</label>
+                            <select id="register-role" name="register-role" class="form-control">
+                                <option value="patient">I am a Patient</option>
+                                <option value="doctor">I am a Doctor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-specialty" class="form-label">Medical Specialty (for doctors)</label>
+                            <input type="text" id="register-specialty" name="register-specialty" class="form-control" placeholder="e.g., Cardiology, Pediatrics">
+                            <small class="form-text text-muted">Required for doctor registration</small>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="doctor-passkey" name="doctor-passkey" class="form-control hidden" placeholder="Doctor Verification Code" autocomplete="new-password">
+                            <small class="form-text text-muted hidden" id="doctor-passkey-hint">Enter verification code: <strong>doctor</strong></small>
+                        </div>
+                        <button type="submit" class="btn primary-btn w-100">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                        <p class="form-switch">Have an account? <a href="#" id="show-login">Login here</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Dashboard View ===== -->
+        <div id="dashboard-view" class="view">
+            <header class="dashboard-header">
+                <h1><i class="fas fa-clinic-medical"></i> Shadani Clinic Portal</h1>
+                <div>
+                    <span id="user-greeting"></span>
+                    <button id="logout-btn" class="btn secondary-btn">Logout</button>
+                </div>
+            </header>
+            <main class="dashboard-main">
+                <!-- Patient Dashboard -->
+                <div id="patient-dashboard" class="dashboard-content">
+                    <div class="dashboard-section">
+                        <h3><i class="fas fa-calendar-alt"></i> Your Appointments</h3>
+                        <div id="patient-appointment-list" class="appointment-list"></div>
+                    </div>
+                    <div class="dashboard-section">
+                        <h3><i class="fas fa-plus-square"></i> Book a New Appointment</h3>
+                        <p class="subtitle">Select an available time slot below to book your appointment.</p>
+                        <div id="patient-booking-slots" class="public-slots-container"></div>
+                    </div>
+                </div>
+
+                <!-- Doctor Dashboard -->
+                <div id="doctor-dashboard" class="dashboard-content">
+                    <div class="dashboard-section">
+                        <h3><i class="fas fa-calendar-check"></i> Manage Your Availability</h3>
+                        <form id="slot-management-form" class="slot-management-form">
+                            <div class="form-group">
+                                <label for="new-slot-time" class="form-label">Select Date & Time</label>
+                                <input type="datetime-local" id="new-slot-time" name="new-slot-time" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn primary-btn">
+                                <i class="fas fa-plus"></i> Add Appointment Slot
+                            </button>
+                        </form>
+                        <hr style="margin: 2rem 0;">
+                        <h4><i class="fas fa-clock"></i> Your Current Availability</h4>
+                        <div id="doctor-slot-list" class="appointment-list"></div>
+                    </div>
+                    <div class="dashboard-section">
+                        <h3><i class="fas fa-users"></i> Pending Patient Requests</h3>
+                        <div id="doctor-appointment-requests" class="appointment-list"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Shadani Clinic</h4>
+                        <p>Providing compassionate and expert healthcare services with modern technology and real-time appointment management.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Contact Info</h4>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@shadaniclinic.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Healthcare Ave, Medical City, MC 12345</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#slots">Book Appointment</a></li>
+                            <li><a href="/privacy">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Shadani Clinic. All Rights Reserved. | Built with ❤️ for better healthcare</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Container for Real-time Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Enhanced Medical Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbot-widget">
+        <button class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-comment-medical"></i>
+        </button>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <h4><i class="fas fa-robot"></i> Health Assistant</h4>
+                <button class="chatbot-close" id="chatbot-close">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <!-- Initial messages will be added by JavaScript -->
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Type your health question... (max 500 chars)" maxlength="500">
+                <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
